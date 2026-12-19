@@ -1,0 +1,13 @@
+# CPU-only variant:  docker compose -f docker-compose.cpu.yml up --build
+services:
+  studio:
+    build:
+      context: .
+      args:
+        TORCH_INDEX: https://download.pytorch.org/whl/cpu
+    image: local-image-studio:cpu
+    ports:
+      - "127.0.0.1:7860:7860"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

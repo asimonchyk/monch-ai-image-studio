@@ -1,0 +1,23 @@
+# Install PyTorch first, from the index that matches your GPU:
+#   NVIDIA GTX 16xx / RTX 20xx and newer, driver >= 580 (PyTorch 2.16, CUDA 13.2):
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
+#   NVIDIA GTX 10xx (Pascal), or a driver older than 580 (PyTorch 2.14, CUDA 12.6):
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+#   CPU only:
+#     pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+diffusers>=0.43
+transformers>=5.27
+accelerate>=1.16
+safetensors>=0.8
+huggingface_hub>=2.8
+spandrel>=0.4.2
+spandrel_extra_arches>=0.2
+fastapi>=0.168
+uvicorn[standard]>=0.58
+pydantic>=2.14
+pydantic-settings>=2.16
+python-multipart>=0.0.37
+pillow>=13.0
+opencv-python-headless>=5.1
+numpy>=2.5
+pyyaml>=6.0.5

@@ -1,0 +1,20 @@
+# Copy to config.yaml (next to where you start the backend) or point
+# STUDIO_CONFIG at it. Every key can also be set as an environment variable
+# with the STUDIO_ prefix, e.g. STUDIO_PORT=8000.
+
+host: 127.0.0.1          # keep on loopback; the studio has no authentication
+port: 7860
+allow_remote: false      # must be true to bind anything other than 127.0.0.1/localhost
+data_dir: ./data         # images, uploads, models, database
+
+# Extra folders the Model Manager may import files from (in addition to
+# data/models/inbox). Nothing outside these folders can be read.
+import_dirs: []
+#  - ~/Downloads/models
+
+max_upload_mb: 64
+max_model_upload_gb: 16
+max_input_pixels: 40000000       # largest accepted input image
+max_output_pixels: 58982400      # 7680 x 7680 (8K square)
+
+log_level: info

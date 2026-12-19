@@ -1,0 +1,45 @@
+name: Bug report
+description: Something failed, crashed, or produced a wrong result.
+labels: [bug]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Generate, Edit / inpaint / outpaint, Upscale, Enhance, Library, Models, Installation, API, Docker, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: The steps, the model, and the settings (size, steps, scale, tile size). Remove anything private from prompts.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What happened
+      description: The error message or warning shown on the result, and the server log lines around it.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: system
+    attributes:
+      label: System
+      description: Output of `backend/.venv/bin/python scripts/check_gpu.py`, or GPU, VRAM, driver, OS and PyTorch build.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: monch-ai-image-studio 0.1.0, installed with install.sh / Docker

@@ -1,0 +1,21 @@
+# GPU: requires the NVIDIA Container Toolkit on the host.
+# The container listens on all its interfaces, but the port is published on
+# the host's loopback only, so the studio stays private to this computer.
+services:
+  studio:
+    build: .
+    image: local-image-studio:latest
+    ports:
+      - "127.0.0.1:7860:7860"
+    volumes:
+      - ./data:/data
+    environment:
+      - STUDIO_LOG_LEVEL=info
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped

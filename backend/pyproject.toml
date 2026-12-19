@@ -1,0 +1,38 @@
+[project]
+name = "local-image-studio"
+version = "0.1.0"
+description = "Self-hosted AI image generation, upscaling and enhancement"
+requires-python = ">=3.12"
+dependencies = [
+  # torch/torchvision are installed separately from the PyTorch index that
+  # matches your GPU (see README / scripts/install.sh)
+  "diffusers>=0.43",
+  "transformers>=5.27",
+  "accelerate>=1.16",
+  "safetensors>=0.8",
+  "huggingface_hub>=2.8",
+  "spandrel>=0.4.2",
+  "spandrel_extra_arches>=0.2",
+  "fastapi>=0.168",
+  "uvicorn[standard]>=0.58",
+  "pydantic>=2.14",
+  "pydantic-settings>=2.16",
+  "python-multipart>=0.0.37",
+  "pillow>=13.0",
+  "opencv-python-headless>=5.1",
+  "numpy>=2.5",
+  "pyyaml>=6.0.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2", "httpx>=0.29"]
+
+[project.scripts]
+image-studio = "app.main:main"
+
+[tool.setuptools]
+packages = ["app", "app.engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

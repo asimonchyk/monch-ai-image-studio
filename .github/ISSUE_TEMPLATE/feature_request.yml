@@ -1,0 +1,19 @@
+name: Suggestion
+description: Suggest a feature, a model for the catalog, or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should change?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What you are trying to do, and on what hardware.
+  - type: input
+    id: model
+    attributes:
+      label: Model link and licence (for catalog suggestions)
