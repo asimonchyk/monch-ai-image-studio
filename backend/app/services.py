@@ -566,9 +566,11 @@ def decode_mask(data_url: str) -> Image.Image:
         raise UserFacingError("The mask image could not be decoded.") from e
     if img.width * img.height > 64_000_000:
         raise UserFacingError("Mask image is too large.")
-    if img.mode == "RGBA":
-        # painted strokes are opaque; use alpha so transparent = keep
+    if img.mode in ("RGBA", "LA"):
         a = np.asarray(img.getchannel("A"))
-        lum = np.asarray(img.convert("L"))
-        return Image.fromarray(np.where(a > 0, np.maximum(lum, a), 0).astype(np.uint8))
+        if a.min() == 255:
+            # fully opaque (a browser canvas always exports RGBA): white = repaint, black = keep
+            return img.convert("L")
+        # strokes on a transparent background: any painted pixel is repainted
+        return Image.fromarray(a)
     return img.convert("L")

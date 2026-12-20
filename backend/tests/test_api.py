@@ -198,3 +198,32 @@ def test_generate_real_sd15(client):
     job = wait_job(client, r.json()["job_id"], timeout=900)
     assert job["status"] == "completed", job["error"]
     assert job["result"]["images"][0]["seed"] == 3
+
+
+def _data_url(img: Image.Image) -> str:
+    import base64
+
+    buf = io.BytesIO()
+    img.save(buf, "PNG")
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def test_decode_mask_opaque_canvas_export_keeps_black_areas():
+    """The editor exports an opaque RGBA PNG (black = keep, white = repaint)."""
+    from app.services import decode_mask
+
+    m = Image.new("RGBA", (64, 32), (0, 0, 0, 255))
+    m.paste((255, 255, 255, 255), (0, 0, 16, 32))
+    out = np.asarray(decode_mask(_data_url(m)))
+    assert out[:, :16].min() == 255
+    assert out[:, 16:].max() == 0
+
+
+def test_decode_mask_strokes_on_transparent_background():
+    from app.services import decode_mask
+
+    m = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
+    m.paste((242, 165, 65, 255), (40, 0, 64, 32))  # orange brush strokes
+    out = np.asarray(decode_mask(_data_url(m)))
+    assert out[:, 40:].min() == 255
+    assert out[:, :40].max() == 0

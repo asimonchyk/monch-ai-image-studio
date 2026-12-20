@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- Inpainting from the image editor repainted the whole image instead of only the painted area: the browser exports the mask as an opaque RGBA PNG, and its alpha channel was read as "repaint everything".
+
 ## [0.1.0] - 2026-12-19
 
 ### Added
